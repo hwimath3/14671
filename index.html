@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이차함수 최댓값/최솟값 문제 해설</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #00d4ff;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .problem-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .problem-box h2 {
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .problem-text {
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        .step-container {
+            margin-bottom: 20px;
+        }
+
+        .step {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .step.active {
+            border-color: #00d4ff;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .step-header {
+            background: linear-gradient(90deg, rgba(0, 212, 255, 0.2), transparent);
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .step-header:hover {
+            background: linear-gradient(90deg, rgba(0, 212, 255, 0.3), transparent);
+        }
+
+        .step-number {
+            background: #00d4ff;
+            color: #1a1a2e;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .step-title {
+            flex: 1;
+            font-size: 1.1em;
+        }
+
+        .step-toggle {
+            font-size: 1.5em;
+            color: #00d4ff;
+            transition: transform 0.3s ease;
+        }
+
+        .step.active .step-toggle {
+            transform: rotate(180deg);
+        }
+
+        .step-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .step.active .step-content {
+            max-height: 2000px;
+        }
+
+        .step-body {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .explanation {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .formula-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #00d4ff;
+        }
+
+        .highlight {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .graph-container {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        canvas {
+            background: #0a0a1a;
+            border-radius: 10px;
+            max-width: 100%;
+        }
+
+        .case-box {
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .case-title {
+            color: #ffd700;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(0, 212, 255, 0.2);
+            color: #00d4ff;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .answer-box {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(255, 215, 0, 0.2));
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 30px;
+            border: 2px solid #ffd700;
+        }
+
+        .answer-label {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .answer-value {
+            font-size: 3em;
+            color: #ffd700;
+            font-weight: bold;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: #1a1a2e;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .progress-bar {
+            height: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #ffd700);
+            transition: width 0.3s ease;
+        }
+
+        .key-point {
+            background: rgba(255, 0, 100, 0.1);
+            border-left: 4px solid #ff0064;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .key-point-title {
+            color: #ff0064;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .valid {
+            color: #00ff88;
+        }
+
+        .invalid {
+            color: #ff4444;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.3em;
+            }
+
+            .step-header {
+                padding: 12px 15px;
+            }
+
+            .step-body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>이차함수의 최댓값과 최솟값 문제</h1>
+
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <div class="problem-box">
+            <h2>문제</h2>
+            <div class="problem-text">
+                두 자연수 \(a, b\)에 대하여 \(-2 \leq x \leq 2\)에서 이차함수
+                \(f(x) = (x-a)^2 + 2b\)의 최댓값을 \(M\), 최솟값을 \(m\)이라 하자.
+                \(M \leq 36\)이고 \(m \geq 5\)를 만족시키는 모든 순서쌍 \((a, b)\)의 개수를 구하시오.
+            </div>
+        </div>
+
+        <div class="step-container">
+            <!-- Step 1 -->
+            <div class="step active" id="step1">
+                <div class="step-header" onclick="toggleStep(1)">
+                    <div>
+                        <span class="step-number">1</span>
+                        <span class="step-title">함수의 특성 분석</span>
+                    </div>
+                    <span class="step-toggle">▼</span>
+                </div>
+                <div class="step-content">
+                    <div class="step-body">
+                        <div class="explanation">
+                            주어진 함수 \(f(x) = (x-a)^2 + 2b\)를 분석해봅시다.
+                        </div>
+
+                        <div class="formula-box">
+                            <p><span class="highlight">함수의 형태:</span> 표준형 이차함수</p>
+                            <p>\(f(x) = (x-a)^2 + 2b\)</p>
+                            <br>
+                            <p><span class="highlight">꼭짓점:</span> \((a, 2b)\)</p>
+                            <p><span class="highlight">축의 방정식:</span> \(x = a\)</p>
+                            <p><span class="highlight">개형:</span> 아래로 볼록 (이차항 계수 = 1 > 0)</p>
+                        </div>
+
+                        <div class="key-point">
+                            <div class="key-point-title">핵심 포인트</div>
+                            아래로 볼록한 이차함수이므로:
+                            <ul style="margin-top: 10px; margin-left: 20px;">
+                                <li><strong>최솟값</strong>: 꼭짓점에서 또는 꼭짓점에 가장 가까운 구간 경계점에서</li>
+                                <li><strong>최댓값</strong>: 꼭짓점에서 가장 먼 구간 경계점에서</li>
+                            </ul>
+                        </div>
+
+                        <div class="graph-container">
+                            <canvas id="graph1" width="400" height="300"></canvas>
+                            <p style="margin-top: 10px; color: #888;">아래로 볼록한 포물선의 기본 형태</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step" id="step2">
+                <div class="step-header" onclick="toggleStep(2)">
+                    <div>
+                        <span class="step-number">2</span>
+                        <span class="step-title">꼭짓점 위치에 따른 경우 분류</span>
+                    </div>
+                    <span class="step-toggle">▼</span>
+                </div>
+                <div class="step-content">
+                    <div class="step-body">
+                        <div class="explanation">
+                            \(a\)는 자연수이므로 \(a \geq 1\)입니다.
+                            구간 \([-2, 2]\)와 꼭짓점 \(x = a\)의 위치 관계를 분석합니다.
+                        </div>
+
+                        <div class="case-box">
+                            <div class="case-title">Case 1: \(a = 1\) (꼭짓점이 구간 내부)</div>
+                            <p>꼭짓점 \(x = 1\)이 구간 \([-2, 2]\) 안에 있음</p>
+                            <ul style="margin-top: 10px; margin-left: 20px;">
+                                <li>최솟값: \(x = 1\)에서 \(f(1) = 2b\)</li>
+                                <li>최댓값: 꼭짓점에서 더 먼 \(x = -2\)에서 \(f(-2) = 9 + 2b\)</li>
+                            </ul>
+                        </div>
+
+                        <div class="case-box">
+                            <div class="case-title">Case 2: \(a = 2\) (꼭짓점이 구간 경계)</div>
+                            <p>꼭짓점 \(x = 2\)가 구간의 오른쪽 경계에 있음</p>
+                            <ul style="margin-top: 10px; margin-left: 20px;">
+                                <li>최솟값: \(x = 2\)에서 \(f(2) = 2b\)</li>
+                                <li>최댓값: \(x = -2\)에서 \(f(-2) = 16 + 2b\)</li>
+                            </ul>
+                        </div>
+
+                        <div class="case-box">
+                            <div class="case-title">Case 3: \(a \geq 3\) (꼭짓점이 구간 오른쪽 외부)</div>
+                            <p>꼭짓점이 구간 밖이므로 구간에서 함수는 단조감소</p>
+                            <ul style="margin-top: 10px; margin-left: 20px;">
+                                <li>최솟값: \(x = 2\)에서 \(f(2) = (2-a)^2 + 2b\)</li>
+                                <li>최댓값: \(x = -2\)에서 \(f(-2) = (a+2)^2 + 2b\)</li>
+                            </ul>
+                        </div>
+
+                        <div class="graph-container">
+                            <canvas id="graph2" width="400" height="300"></canvas>
+                            <p style="margin-top: 10px; color: #888;">세 가지 경우의 꼭짓점 위치</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step" id="step3">
+                <div class="step-header" onclick="toggleStep(3)">
+                    <div>
+                        <span class="step-number">3</span>
+                        <span class="step-title">Case 1: \(a = 1\)일 때</span>
+                    </div>
+                    <span class="step-toggle">▼</span>
+                </div>
+                <div class="step-content">
+                    <div class="step-body">
+                        <div class="formula-box">
+                            <p><span class="highlight">최솟값:</span> \(m = f(1) = 2b\)</p>
+                            <p><span class="highlight">최댓값:</span> \(M = f(-2) = (-2-1)^2 + 2b = 9 + 2b\)</p>
+                        </div>
+
+                        <div class="explanation">
+                            조건을 적용합니다:
+                        </div>
+
+                        <div class="formula-box">
+                            <p>\(m \geq 5\): \(2b \geq 5\) → \(b \geq 2.5\) → <span class="highlight">\(b \geq 3\)</span> (자연수)</p>
+                            <p>\(M \leq 36\): \(9 + 2b \leq 36\) → \(2b \leq 27\) → <span class="highlight">\(b \leq 13\)</span></p>
+                        </div>
+
+                        <div class="key-point">
+                            <div class="key-point-title">결과</div>
+                            \(a = 1\)일 때: \(b \in \{3, 4, 5, ..., 13\}\)
+                            <br><br>
+                            <span class="highlight">순서쌍 개수: 11개</span>
+                        </div>
+
+                        <div class="graph-container">
+                            <canvas id="graph3" width="400" height="300"></canvas>
+                            <p style="margin-top: 10px; color: #888;">a=1일 때 그래프 (예: b=8)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="step" id="step4">
+                <div class="step-header" onclick="toggleStep(4)">
+                    <div>
+                        <span class="step-number">4</span>
+                        <span class="step-title">Case 2: \(a = 2\)일 때</span>
+                    </div>
+                    <span class="step-toggle">▼</span>
+                </div>
+                <div class="step-content">
+                    <div class="step-body">
+                        <div class="formula-box">
+                            <p><span class="highlight">최솟값:</span> \(m = f(2) = 2b\)</p>
+                            <p><span class="highlight">최댓값:</span> \(M = f(-2) = (-2-2)^2 + 2b = 16 + 2b\)</p>
+                        </div>
+
+                        <div class="explanation">
+                            조건을 적용합니다:
+                        </div>
+
+                        <div class="formula-box">
+                            <p>\(m \geq 5\): \(2b \geq 5\) → <span class="highlight">\(b \geq 3\)</span></p>
+                            <p>\(M \leq 36\): \(16 + 2b \leq 36\) → \(2b \leq 20\) → <span class="highlight">\(b \leq 10\)</span></p>
+                        </div>
+
+                        <div class="key-point">
+                            <div class="key-point-title">결과</div>
+                            \(a = 2\)일 때: \(b \in \{3, 4, 5, ..., 10\}\)
+                            <br><br>
+                            <span class="highlight">순서쌍 개수: 8개</span>
+                        </div>
+
+                        <div class="graph-container">
+                            <canvas id="graph4" width="400" height="300"></canvas>
+                            <p style="margin-top: 10px; color: #888;">a=2일 때 그래프 (예: b=6)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="step" id="step5">
+                <div class="step-header" onclick="toggleStep(5)">
+                    <div>
+                        <span class="step-number">5</span>
+                        <span class="step-title">Case 3: \(a = 3\)일 때</span>
+                    </div>
+                    <span class="step-toggle">▼</span>
+                </div>
+                <div class="step-content">
+                    <div class="step-body">
+                        <div class="formula-box">
+                            <p><span class="highlight">최솟값:</span> \(m = f(2) = (2-3)^2 + 2b = 1 + 2b\)</p>
+                            <p><span class="highlight">최댓값:</span> \(M = f(-2) = (-2-3)^2 + 2b = 25 + 2b\)</p>
+                        </div>
+
+                        <div class="explanation">
+                            조건을 적용합니다:
+                        </div>
+
+                        <div class="formula-box">
+                            <p>\(m \geq 5\): \(1 + 2b \geq 5\) → \(2b \geq 4\) → <span class="highlight">\(b \geq 2\)</span></p>
+                            <p>\(M \leq 36\): \(25 + 2b \leq 36\) → \(2b \leq 11\) → <span class="highlight">\(b \leq 5\)</span></p>
+                        </div>
+
+                        <div class="key-point">
+                            <div class="key-point-title">결과</div>
+                            \(a = 3\)일 때: \(b \in \{2, 3, 4, 5\}\)
+                            <br><br>
+                            <span class="highlight">순서쌍 개수: 4개</span>
+                        </div>
+
+                        <div class="graph-container">
+                            <canvas id="graph5" width="400" height="300"></canvas>
+                            <p style="margin-top: 10px; color: #888;">a=3일 때 그래프 (예: b=3)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 6 -->
+            <div class="step" id="step6">
+                <div class="step-header" onclick="toggleStep(6)">
+                    <div>
+                        <span class="step-number">6</span>
+                        <span class="step-title">Case 4: \(a = 4\)일 때</span>
+                    </div>
+                    <span class="step-toggle">▼</span>
+                </div>
+                <div class="step-content">
+                    <div class="step-body">
+                        <div class="formula-box">
+                            <p><span class="highlight">최솟값:</span> \(m = f(2) = (2-4)^2 + 2b = 4 + 2b\)</p>
+                            <p><span class="highlight">최댓값:</span> \(M = f(-2) = (-2-4)^2 + 2b = 36 + 2b\)</p>
+                        </div>
+
+                        <div class="explanation">
+                            조건을 적용합니다:
+                        </div>
+
+                        <div class="formula-box">
+                            <p>\(m \geq 5\): \(4 + 2b \geq 5\) → \(2b \geq 1\) → <span class="highlight">\(b \geq 1\)</span></p>
+                            <p>\(M \leq 36\): \(36 + 2b \leq 36\) → \(2b \leq 0\) → <span class="highlight">\(b \leq 0\)</span></p>
+                        </div>
+
+                        <div class="key-point">
+                            <div class="key-point-title">결과</div>
+                            \(b \geq 1\)이면서 \(b \leq 0\)을 동시에 만족하는 자연수 \(b\)는 없음
+                            <br><br>
+                            <span class="invalid">순서쌍 개수: 0개</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 7 -->
+            <div class="step" id="step7">
+                <div class="step-header" onclick="toggleStep(7)">
+                    <div>
+                        <span class="step-number">7</span>
+                        <span class="step-title">Case 5: \(a \geq 5\)일 때</span>
+                    </div>
+                    <span class="step-toggle">▼</span>
+                </div>
+                <div class="step-content">
+                    <div class="step-body">
+                        <div class="formula-box">
+                            <p><span class="highlight">최댓값:</span> \(M = f(-2) = (a+2)^2 + 2b\)</p>
+                        </div>
+
+                        <div class="explanation">
+                            \(a \geq 5\)이면 \(a + 2 \geq 7\)이므로:
+                        </div>
+
+                        <div class="formula-box">
+                            <p>\((a+2)^2 \geq 49\)</p>
+                            <p>따라서 \(M = (a+2)^2 + 2b \geq 49 + 2 = 51 > 36\)</p>
+                            <p>(자연수 \(b \geq 1\)이므로 \(2b \geq 2\))</p>
+                        </div>
+
+                        <div class="key-point">
+                            <div class="key-point-title">결과</div>
+                            \(a \geq 5\)이면 항상 \(M > 36\)이므로 조건을 만족하지 않음
+                            <br><br>
+                            <span class="invalid">순서쌍 개수: 0개</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 8 -->
+            <div class="step" id="step8">
+                <div class="step-header" onclick="toggleStep(8)">
+                    <div>
+                        <span class="step-number">8</span>
+                        <span class="step-title">전체 결과 정리</span>
+                    </div>
+                    <span class="step-toggle">▼</span>
+                </div>
+                <div class="step-content">
+                    <div class="step-body">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>\(a\)</th>
+                                        <th>최솟값 \(m\)</th>
+                                        <th>최댓값 \(M\)</th>
+                                        <th>\(b\)의 범위</th>
+                                        <th>개수</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>\(2b\)</td>
+                                        <td>\(9+2b\)</td>
+                                        <td>\(3 \leq b \leq 13\)</td>
+                                        <td class="valid">11</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>\(2b\)</td>
+                                        <td>\(16+2b\)</td>
+                                        <td>\(3 \leq b \leq 10\)</td>
+                                        <td class="valid">8</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>\(1+2b\)</td>
+                                        <td>\(25+2b\)</td>
+                                        <td>\(2 \leq b \leq 5\)</td>
+                                        <td class="valid">4</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>\(4+2b\)</td>
+                                        <td>\(36+2b\)</td>
+                                        <td>없음</td>
+                                        <td class="invalid">0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>\(\geq 5\)</td>
+                                        <td>-</td>
+                                        <td>\(\geq 51\)</td>
+                                        <td>없음</td>
+                                        <td class="invalid">0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="formula-box">
+                            <p style="font-size: 1.2em; text-align: center;">
+                                <span class="highlight">총 순서쌍 개수 = 11 + 8 + 4 + 0 + 0 = 23</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="answer-box">
+            <div class="answer-label">정답</div>
+            <div class="answer-value">23</div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="nav-btn" onclick="showAll()">모든 단계 펼치기</button>
+            <button class="nav-btn" onclick="hideAll()">모든 단계 접기</button>
+            <button class="nav-btn" onclick="showNext()">다음 단계</button>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 8;
+
+        function toggleStep(n) {
+            const step = document.getElementById('step' + n);
+            step.classList.toggle('active');
+            updateProgress();
+        }
+
+        function showAll() {
+            for (let i = 1; i <= totalSteps; i++) {
+                document.getElementById('step' + i).classList.add('active');
+            }
+            currentStep = totalSteps;
+            updateProgress();
+        }
+
+        function hideAll() {
+            for (let i = 1; i <= totalSteps; i++) {
+                document.getElementById('step' + i).classList.remove('active');
+            }
+            currentStep = 0;
+            updateProgress();
+        }
+
+        function showNext() {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                document.getElementById('step' + currentStep).classList.add('active');
+                document.getElementById('step' + currentStep).scrollIntoView({ behavior: 'smooth', block: 'center' });
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            let activeCount = 0;
+            for (let i = 1; i <= totalSteps; i++) {
+                if (document.getElementById('step' + i).classList.contains('active')) {
+                    activeCount++;
+                }
+            }
+            const progress = (activeCount / totalSteps) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+        }
+
+        // Draw graphs when page loads
+        window.onload = function() {
+            MathJax.typesetPromise();
+            drawGraph1();
+            drawGraph2();
+            drawGraph3();
+            drawGraph4();
+            drawGraph5();
+            updateProgress();
+        };
+
+        function drawGraph1() {
+            const canvas = document.getElementById('graph1');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+
+            ctx.fillStyle = '#0a0a1a';
+            ctx.fillRect(0, 0, w, h);
+
+            // Axes
+            ctx.strokeStyle = '#444';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(50, h/2);
+            ctx.lineTo(w-20, h/2);
+            ctx.moveTo(w/2, 20);
+            ctx.lineTo(w/2, h-20);
+            ctx.stroke();
+
+            // Parabola
+            ctx.strokeStyle = '#00d4ff';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (let px = 50; px < w-20; px++) {
+                const x = (px - w/2) / 30;
+                const y = x * x;
+                const py = h/2 - y * 20;
+                if (px === 50) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+
+            // Vertex point
+            ctx.fillStyle = '#ffd700';
+            ctx.beginPath();
+            ctx.arc(w/2, h/2, 6, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Labels
+            ctx.fillStyle = '#888';
+            ctx.font = '12px Arial';
+            ctx.fillText('꼭짓점', w/2 + 10, h/2 + 20);
+            ctx.fillText('x', w - 15, h/2 - 10);
+            ctx.fillText('y', w/2 + 10, 25);
+        }
+
+        function drawGraph2() {
+            const canvas = document.getElementById('graph2');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+
+            ctx.fillStyle = '#0a0a1a';
+            ctx.fillRect(0, 0, w, h);
+
+            // Grid and axes
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 1;
+
+            // Draw interval [-2, 2]
+            const scale = 40;
+            const centerX = w/2;
+            const centerY = h - 80;
+
+            // Axes
+            ctx.strokeStyle = '#444';
+            ctx.beginPath();
+            ctx.moveTo(50, centerY);
+            ctx.lineTo(w-50, centerY);
+            ctx.stroke();
+
+            // Interval markers
+            ctx.fillStyle = '#fff';
+            ctx.font = '12px Arial';
+            const x_minus2 = centerX - 2*scale;
+            const x_plus2 = centerX + 2*scale;
+
+            ctx.beginPath();
+            ctx.moveTo(x_minus2, centerY - 5);
+            ctx.lineTo(x_minus2, centerY + 5);
+            ctx.moveTo(x_plus2, centerY - 5);
+            ctx.lineTo(x_plus2, centerY + 5);
+            ctx.stroke();
+            ctx.fillText('-2', x_minus2 - 8, centerY + 20);
+            ctx.fillText('2', x_plus2 - 4, centerY + 20);
+
+            // Draw three cases
+            const cases = [
+                { a: 1, color: '#00d4ff', label: 'a=1' },
+                { a: 2, color: '#00ff88', label: 'a=2' },
+                { a: 3, color: '#ff6b6b', label: 'a=3' }
+            ];
+
+            cases.forEach((c, idx) => {
+                const vertexX = centerX + c.a * scale;
+
+                // Vertex marker
+                ctx.fillStyle = c.color;
+                ctx.beginPath();
+                ctx.arc(vertexX, centerY - 20 - idx * 60, 8, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = c.color;
+                ctx.font = '14px Arial';
+                ctx.fillText(c.label, vertexX + 15, centerY - 15 - idx * 60);
+            });
+
+            // Interval highlight
+            ctx.fillStyle = 'rgba(0, 212, 255, 0.2)';
+            ctx.fillRect(x_minus2, centerY - 200, x_plus2 - x_minus2, 200);
+
+            ctx.fillStyle = '#888';
+            ctx.font = '11px Arial';
+            ctx.fillText('구간 [-2, 2]', centerX - 25, centerY + 40);
+        }
+
+        function drawGraph3() {
+            const canvas = document.getElementById('graph3');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+
+            drawParabola(ctx, w, h, 1, 8);
+        }
+
+        function drawGraph4() {
+            const canvas = document.getElementById('graph4');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+
+            drawParabola(ctx, w, h, 2, 6);
+        }
+
+        function drawGraph5() {
+            const canvas = document.getElementById('graph5');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+
+            drawParabola(ctx, w, h, 3, 3);
+        }
+
+        function drawParabola(ctx, w, h, a, b) {
+            ctx.fillStyle = '#0a0a1a';
+            ctx.fillRect(0, 0, w, h);
+
+            const scale = 8;
+            const centerX = w/2;
+            const centerY = h - 50;
+
+            // Axes
+            ctx.strokeStyle = '#444';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(30, centerY);
+            ctx.lineTo(w-30, centerY);
+            ctx.moveTo(centerX, 10);
+            ctx.lineTo(centerX, h-10);
+            ctx.stroke();
+
+            // Interval highlight
+            const x_minus2 = centerX - 2*scale*5;
+            const x_plus2 = centerX + 2*scale*5;
+            ctx.fillStyle = 'rgba(0, 212, 255, 0.1)';
+            ctx.fillRect(x_minus2, 10, x_plus2 - x_minus2, centerY - 10);
+
+            // X markers
+            ctx.fillStyle = '#888';
+            ctx.font = '11px Arial';
+            ctx.fillText('-2', x_minus2 - 8, centerY + 15);
+            ctx.fillText('2', x_plus2 - 4, centerY + 15);
+            ctx.fillText('0', centerX - 8, centerY + 15);
+
+            // Parabola
+            ctx.strokeStyle = '#00d4ff';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+
+            for (let px = 30; px < w-30; px++) {
+                const x = (px - centerX) / (scale * 5);
+                const y = Math.pow(x - a, 2) + 2*b;
+                const py = centerY - y * scale;
+                if (py > 10 && py < h - 10) {
+                    if (px === 30) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+            }
+            ctx.stroke();
+
+            // Vertex
+            const vertexX = centerX + a * scale * 5;
+            const vertexY = centerY - 2*b * scale;
+
+            if (vertexX >= 30 && vertexX <= w-30) {
+                ctx.fillStyle = '#ffd700';
+                ctx.beginPath();
+                ctx.arc(vertexX, vertexY, 6, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Min point
+            let minX, minY, minVal;
+            if (a <= 2) {
+                minX = vertexX;
+                minY = vertexY;
+                minVal = 2*b;
+            } else {
+                minX = x_plus2;
+                minVal = Math.pow(2 - a, 2) + 2*b;
+                minY = centerY - minVal * scale;
+            }
+
+            // Max point (always at x=-2)
+            const maxVal = Math.pow(-2 - a, 2) + 2*b;
+            const maxY = centerY - maxVal * scale;
+
+            ctx.fillStyle = '#00ff88';
+            ctx.beginPath();
+            ctx.arc(minX, Math.max(minY, 15), 5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#ff6b6b';
+            ctx.beginPath();
+            ctx.arc(x_minus2, Math.max(maxY, 15), 5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Legend
+            ctx.font = '11px Arial';
+            ctx.fillStyle = '#00ff88';
+            ctx.fillText('최솟값 m=' + minVal, 20, 25);
+            ctx.fillStyle = '#ff6b6b';
+            ctx.fillText('최댓값 M=' + maxVal, 20, 40);
+            ctx.fillStyle = '#ffd700';
+            ctx.fillText('a=' + a + ', b=' + b, w - 80, 25);
+        }
+    </script>
+</body>
+</html>
